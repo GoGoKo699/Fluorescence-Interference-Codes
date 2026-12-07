@@ -7,13 +7,13 @@
 - [Overview](README.md) starts with eight emitters and a seven-dimensional memory.
 - [Physical model](science/model.md) defines the one- and two-hole spaces, the optical measurement, its probability normalization, and the atomic control. Start here for the difference between coherent mixing and classical relabelling.
 - [Exact codes](science/exact-codes.md) gives a passive phase network attaining codimension one through eight emitters, its converse for arbitrary photon measurements, the optimum at nine, and the effect of inaccessible source tags.
-- [Exact feedback](science/exact-feedback.md) proves an eight-message minimum for one eight-emitter hyperplane and a 64-message minimum for two independent first emissions. It treats arbitrary joint photon effects and compares the equal-payload two-hole affine matching code.
+- [Exact feedback](science/exact-feedback.md) gives the eight- and 64-message bounds for the eight-emitter hyperplane and compares the two arrays with the affine two-hole code at the same logical payload.
 - [Larger arrays](science/large-arrays.md) gives the paired construction, the 31-emitter Fourier example and the unbounded family from finite projective geometry. These dimensions are attained lower bounds. State the family and denominator when quoting the limiting fraction.
 - [Approximate recovery](science/accuracy.md) derives the optimal site-resolved entanglement fidelity and the full-input optimum under arbitrary photon measurements. It gives the corresponding full-input reference-assisted worst-case error and clarifies the associated time scale.
 
 ## Study the result
 
-- [Textbook bridge](learning/NIELSEN_CHUANG_BRIDGE.md) connects the amplitude-damping and correction formalism in Nielsen and Chuang's tenth anniversary edition to the three-emitter example.
+- [Watrous bridge](learning/WATROUS_BRIDGE.md) connects Stinespring dilations and Choi decompositions to the exact-feedback comparison. The [Nielsen and Chuang worked example](learning/NIELSEN_CHUANG_BRIDGE.md) develops amplitude damping and correction for three emitters.
 - [Thirty milestones](learning/MILESTONES.md) gives a path from one atomic lowering event through the hyperplane converse, the large codes and the approximate benchmark. Use the dependencies to locate the step that a particular question assumes.
 - [Related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib) distinguish earlier results on monitored errors, optical interference, the complementary photon channel, and tight frames from the proofs in this repository.
 
@@ -21,6 +21,6 @@
 
 - [Verification guide](verification/README.md) gives the software requirements and explains the coverage of the finite checks.
 - [Verifier](verification/verify.py) constructs physical jump matrices and tests the resulting probability, compression and fidelity statements. Run `python3 verification/verify.py` from the repository root with NumPy installed.
-- [Exact feedback verifier](verification/verify_exact_feedback.py) checks all 2,016 distinct product Householder cross-Grams and the exact spectral signs of the two-array proof. Run `python3 verification/verify_exact_feedback.py` from the repository root with SymPy installed.
+- [Exact-feedback verifier](verification/verify_exact_feedback.py) checks the one- and two-array Grams, restricted optical operator spans and the two-hole comparator in integer arithmetic.
 
 When explaining a reported dimension, identify the one-hole sector, the port readout, and the requirement of recovery after every possible outcome. When quoting an error, identify the encoded input, whether a reference is retained, and the normalization per registered emission. The mathematical model assumes complete collection and allows an atomic recovery to replenish the lost excitation before another decay.

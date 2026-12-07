@@ -4,6 +4,7 @@ With Python 3.8 or later and NumPy installed, run this command from the reposito
 
 ```sh
 python verification/verify.py
+python verification/verify_exact_feedback.py
 ```
 
 The script constructs the jump matrix directly in the basis of unordered pairs of holes. At every optical port it compares the restricted Gram matrix with the predicted scalar identity, including any zero-probability branch. It checks that the ports are complete and that their probabilities sum to one.
@@ -14,13 +15,6 @@ For the accuracy comparison the verifier obtains the singular values of the phys
 
 A successful run prints three summaries and exits with status zero. The finite checks illustrate the constructions. The optimality statements for arbitrary encoders and measurements follow from the proofs in the [scientific account](../science/accuracy.md).
 
-## Verify the exact feedback bound
+The exact-feedback verifier uses integer arithmetic for the eight Householder diagonal Grams, all 2,016 distinct product cross-Grams, the complementary-channel image identities, and all 162 nonempty restrictions to at most four occupied path labels. It also reconstructs the two-hole affine branches and checks the compressed translation overlaps used in the [matched comparison](../science/exact-feedback.md).
 
-Install SymPy and run the exact check from the repository root.
-
-```sh
-python -m pip install sympy
-python verification/verify_exact_feedback.py
-```
-
-The script builds the physical site jumps, verifies all eight Householder branches and checks the nonscalar cross-Grams for all 2,016 unordered pairs of distinct two-array product outcomes. It then checks the local photon matrix, the characteristic polynomial at rational endpoints and the signs of the induced joint form. The [exact feedback proof](../science/exact-feedback.md) applies this signature to every message effect in an arbitrary joint photon measurement.
+The same verifier checks the integer photon matrices and rational spectral bounds in the [independent message-rank proof](../science/feedback-witness.md).

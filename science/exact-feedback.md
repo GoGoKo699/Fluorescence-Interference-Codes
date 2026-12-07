@@ -1,90 +1,86 @@
-# Exact feedback for one and two one-hole arrays
+# Exact feedback after one emission from each array
 
-For the uniform hyperplane on eight equal-rate emitters, one first emission requires exactly eight classical messages for reference-complete recovery. Two independent copies require exactly 64 messages. The two-copy converse allows an arbitrary joint photon POVM and joint atomic recovery. Product Householder detection attains the bound.
+The one-hole uniform hyperplane and the two-hole affine matching code both need 64 classical messages to recover a 49-dimensional register after one emission from each of two arrays. For the one-hole code, every rank-one refinement of an exactly correctable complete photon POVM consists of rays from the product Householder basis. Each classical message can contain only one such ray.
 
-## Physical model and message supports
+An [independent photon-space witness](feedback-witness.md) gives a rank-one bound for each exactly correctable effect, including individual effects considered before imposing completeness.
 
-Let $e_i$ denote the one-hole state at site $i$, and let $f_{ij}=f_{ji}$ denote the two-hole state on distinct sites $i,j$. The site jump satisfies $J_i e_i=0$ and $J_i e_j=f_{ij}$ for $i\ne j$. Set
+## Channel and resource accounting
 
-```math
-w=\frac{\mathbf1}{\sqrt8},\qquad Q=ww^\dagger,\qquad P=I_8-Q,\qquad C=\mathrm{ran}P.
-```
-
-The atomic channel conditioned on the first emission has site Kraus operators $J_i|_C/\sqrt7$ with orthogonal photon-path labels. The total rate is $7\gamma$, and the no-jump term is scalar on the initial sector. With the other photon modes identical across the paths, the optical environment can be represented by the eight-dimensional path space. Two arrays have independent paths and stop independently after their first emissions. Each trial uses two emissions, including every outcome. The decoder holds both survivor systems. The helper has a classical output and no entanglement shared with the decoder.
-
-For $k=1,2$, set $A(u)=\sum_{\mathbf i}u_{\mathbf i}\bigotimes_{a=1}^k (J_{i_a}|_C)$ for coefficients $u\in(\mathbb C^8)^{\otimes k}$. This convention suppresses the common jump factor $7^{-k/2}$. A photon effect $E_m$ can be factored into rank-one positive matrices. With photon bras supplying the jump coefficients, the resulting coefficient vectors span $U_m=\mathrm{ran}(\overline{E_m})$. An exact recovery for message $m$ requires
+In the one-hole sector let $`e_k`$ denote the array state with a hole at site $`k`$. Its emission at a different site $`i`$ produces the two-hole ket $`f_{ik}=f_{ki}`$, while $`J_i e_i=0`$. Use the following notation.
 
 ```math
-A(u)^\dagger A(v)=c(u,v) I_{C^{\otimes k}}\qquad(u,v\in U_m).
+w=\mathbf1/\sqrt8,\qquad P=I-ww^\dagger,\qquad C=w^\perp,\qquad H=I-2ww^\dagger.
 ```
 
-Indeed the corrected positive Choi operators sum to the rank-one Choi operator of the identity channel. The corrected map for each message is therefore a nonnegative multiple of the identity channel. The Knill–Laflamme condition then applies to the uncorrected message subchannel and its entire Kraus span. This includes coherent effects of any rank and any fine detector outcomes represented by the same message. [Knill and Laflamme](https://arxiv.org/abs/quant-ph/9604034) · [Gregoratti and Werner](https://arxiv.org/abs/quant-ph/0209025)
+Each first-emission isometry is $`V=7^{-1/2}\sum_i J_i|_C\otimes |i\rangle`$. Equal rates make the no-click evolution scalar, with total rate $`7\gamma`$ in this sector and $`6\gamma`$ in the two-hole sector. Stop and hold each array after its first emission. Both emissions count and every trial is recovered. The helper can measure the two photon paths jointly and send one classical message. It supplies neither quantum communication nor preshared entanglement. The receiving laboratory can recover jointly on both atomic outputs with arbitrary local ancillas. A first-click time shared for the purpose of holding the survivors is input-independent. Conditioning on any such available independent record leaves the same path-channel model. Any additional detector information used for recovery is included in the message.
 
-For a real symmetric logical matrix $X=PXP$ embedded in the site space, define the photon matrix
+If an effect for message $`m`$ is factored as $`E_m=\sum_a z_{ma}z_{ma}^\dagger`$, its atomic branch has one Kraus operator per vector $`z_{ma}`$, with the conjugated photon components as jump coefficients. In an exact protocol the positive Choi matrices of the recovered message branches sum to the rank-one Choi matrix of the identity. Each branch is therefore proportional to the identity channel. The same argument applies to each rank-one component of the effect with the recovery for that message. Each component must thus have a scalar diagonal Gram. For two components sharing a message, their cross-Gram must also be scalar by the Knill–Laflamme condition. Let $`R_b`$ be the recovery Kraus operators and $`A_a`$ the conditional atomic operators. Each $`R_b A_a`$ is a scalar multiple of the logical identity by Choi positivity. Summing $`(R_b A_a)^\dagger(R_b A_{a'})`$ over $`b`$ and using trace preservation gives $`A_a^\dagger A_{a'}\propto I`$. This argument permits coherent effects of all ranks and private randomization.
+
+## One-copy detector and all product cross-Grams
+
+Put $`h_i=He_i=e_i-\mathbf1/4`$, $`p_i=Pe_i`$, and $`L_i=\sum_k (h_i)_k J_k|_C`$. Use unnormalized jumps in this section. Directly from the physical laws $`J_i e_k=f_{ik}`$ for $`i\ne k`$,
 
 ```math
-R(X)=\mathrm{tr}(X)I_8+X-2\mathrm{diag}(X).
+L_i^\dagger L_i=\frac78 I_C,\qquad
+L_i^\dagger L_j=-\frac18 I_C+\frac12(p_ip_i^\dagger+p_jp_j^\dagger)+p_jp_i^\dagger\quad(i\ne j).
 ```
 
-The site-jump identities $J_i^\dagger J_i=I_8-e_i e_i^\dagger$ and $J_i^\dagger J_j=e_j e_i^\dagger$ for $i\ne j$ give $\mathrm{tr}(X A(u)^\dagger A(v))=u^\dagger R(X)v$ for one array. Tensoring gives the corresponding relation for products of real symmetric logical tests on two arrays. In particular, a traceless such test gives a photon Hermitian form that vanishes on every pair of vectors in $U_m$.
+Dividing the diagonal Gram by 7 gives probability $`1/8`$ for each port. The normalized conditional jump is an isometry and can be reversed on its range. For $`i\ne j`$ the antisymmetric part is nonzero because $`p_i,p_j`$ are independent. The operator also acts as $`-I_C/8`$ on the orthogonal complement of their span. For two arrays, each product cross-Gram is a tensor product of two nonzero one-array cross-Grams. A nonzero tensor of matrices can be proportional to the identity only if both factors are proportional to identity. All $`\binom{64}{2}=2016`$ distinct unordered pairs are therefore nonscalar. Applying the conditional inverses of the two local isometries attains reference-complete recovery with 64 messages.
 
-## Householder detection and product cross-Grams
+## Photon operator spaces in Householder coordinates
 
-Let $h_i=e_i-\mathbf1/4$ be the columns of the Householder matrix $I_8-2Q$. Write $B_i=\sum_j(h_i)_jJ_j|_C$ and $p_i=Pe_i$. The cross-Grams, before the common jump normalization, are
+Identify an operator on $`C`$ with $`X=PXP`$ on the eight hole sites. The unnormalized complementary output in the Householder basis is
 
 ```math
-\begin{aligned}
-B_i^\dagger B_i&=\frac78 I_C,\\
-B_i^\dagger B_j&=-\frac18I_C+\frac12(p_i p_i^\dagger+p_j p_j^\dagger)+p_j p_i^\dagger
-\quad (i\ne j).
-\end{aligned}
+B(X)=H\bigl[(\mathrm{tr}X)I+X^T-2\mathrm{diag}X\bigr]H.
 ```
 
-The diagonal identity makes each detector port equiprobable at $1/8$. The atomic recovery inverts the associated scaled isometry on its range. For $i\ne j$, the expectation of the cross-Gram on $(e_i-e_j)/\sqrt2$ is $-1/8$. On $P(e_i+e_j)/\lVert P(e_i+e_j)\rVert$ it is $5/8$. Thus the cross-Gram is nonzero and nonscalar. A tensor product of nonzero matrices is a scalar identity only if both factors are scalar identities. Consequently all $\binom{64}{2}=2016$ unordered distinct pairs of product Householder outcomes have nonscalar cross-Grams. The 64 product branches each occur with probability $1/64$.
-
-## A traceless test for arbitrary photon effects
-
-Take the orthogonal decomposition of $C$ with unit vectors $q=(e_1-e_2)/\sqrt2$, $r=P(e_1+e_2)/\sqrt{3/2}$, and the five-dimensional subspace $Z$ supported on sites $3,\ldots,8$ with coordinate sum zero. Define
+Here $`\mathrm{diag}X`$ is the diagonal matrix with the same diagonal as $`X`$. The bracket follows by tracing over the two-hole outputs. The normalized photon channel divides it by 7. Let $`\mathcal L=B(\{X=PXP:\mathrm{tr}X=0\})`$, $`\mathcal S=B(\{X=PXP\})`$, and $`K=\mathbf1\mathbf1^T`$. Expansion using $`H=I-K/4`$ gives
 
 ```math
-Y=-\frac72 qq^\dagger+rr^\dagger+\frac12 P_Z,\qquad L=\frac{P}{7}.
+\mathcal L=\{M:\mathrm{diag}M=0,\;M\mathbf1=M^T\mathbf1,\;\mathbf1^T M\mathbf1=0\},
+\qquad B_0=B(P)=\frac{25}{4}I-\frac18K>0.
 ```
 
-Here $\mathrm{tr}Y=0$ and $\mathrm{tr}L=1$. The diagonal of $Y$ is $-11/8$ on sites 1 and 2 and $11/24$ elsewhere. The positive-definite photon matrix $G=R(L)=(25/28)I_8-Q/7$ has eigenvalue $3/4$ on $w$ and $25/28$ on $C$.
+For the reverse inclusion, for any $`M`$ satisfying the three conditions set $`d=M\mathbf1/2`$, take $`X_{ii}=d_i`$, and set $`(X^T)_{ij}=M_{ij}-(d_i+d_j)/2`$ for $`i\ne j`$. The row and column sums of $`X`$ vanish, its trace is zero, and substitution yields $`B(X)=M`$.
 
-Whiten the photon test by setting $T=G^{-1/2}R(Y)G^{-1/2}$. On $q$, $T$ has eigenvalue $-21/25$, and on $Z$ it has eigenvalue $-7/15$. Its block on $(w,r)$ is
+For Hermitian $`R`$ orthogonal to $`\mathcal L`$, symmetric off-diagonal pair differences force all off-diagonal real parts of $`R`$ to agree. The imaginary parts sum to zero on every triangle because $`\mathcal L`$ contains every real skew triangle matrix. Hence
 
 ```math
-\begin{pmatrix}
-0 & 11\sqrt7/15\\
-11\sqrt7/15 & 238/75
-\end{pmatrix}.
+R=D+rK+i(a\mathbf1^T-\mathbf1a^T),
+\qquad D\text{ real diagonal},\quad a\in\mathbb R^8,\quad r\in\mathbb R.
 ```
 
-The block polynomial $f(t)=t^2-(238/75)t-847/225$ has signs $+,-,-,+$ at $-1,-7/15,0,7$, respectively. Its negative root lies in $(-1,-7/15)$ and its positive root $p$ lies in $(0,7)$. Thus $T$ has one positive eigenvalue, seven negative eigenvalues, and no zero eigenvalues.
+In particular $`PRP=PDP`$. If $`R\succeq0`$ and $`\mathrm{rank}R\le4`$, the diagonal $`D`$ has rank at most 6. Restriction and projection by $`P`$ each lose at most one rank. Thus some $`D_{ii}=0`$, giving $`r=R_{ii}\ge0`$. If $`r=0`$, positivity makes row $`i`$ vanish. A zero row in this form forces all off-diagonal entries to vanish.
 
-For two arrays use the traceless logical matrix
+## Why a coherent two-photon POVM cannot reduce the record
+
+Let $`z\ne0`$ be any rank-one vector in a refinement of a complete exact POVM. Reshape it as an $`8\times8`$ coefficient matrix $`Z`$, using $`z=\sum_{i,j}Z_{ij}|i,j\rangle`$ in the Householder basis. A scalar diagonal Gram implies
 
 ```math
-X_2=Y\otimes Y+\tfrac12(Y\otimes L+L\otimes Y).
+z^\dagger(A\otimes B)z=0\qquad(A\in\mathcal L,\;B\in\mathcal S)
 ```
 
-The resulting photon form is congruent, by $G^{-1/2}\otimes G^{-1/2}$, to
+and the counterpart with the roles exchanged. In particular this tests every pair of real skew matrices supported on $`C`$, because they lie in $`\mathcal L`$.
 
-```math
-M=T\otimes T+\tfrac12(T\otimes I_8+I_8\otimes T).
-```
+**Rank bound.** In a real orthonormal basis of $`C`$, write the block $`PZP=X+iY`$ with $`X,Y`$ real. Testing elementary skew pairs gives $`\wedge^2 X=-\wedge^2Y`$, since their expectation values are twice the corresponding sums of real $`2\times2`$ minors. If either real rank is at least three, the equality gives equal ranks and common row and column spaces. Indeed $`\mathrm{rank}\wedge^2 X=\binom{\mathrm{rank}X}{2}`$, and a subspace of dimension at least two is recovered from its exterior square by spanning all contractions of its bivectors. On the common row and column spaces, $`T=YX^{-1}`$ is then a real invertible map with $`\wedge^2T=-I`$. It preserves every two-plane and, by intersecting two-planes, every line. A linear map preserving every real line is scalar. Its square cannot be $`-1`$. Thus real ranks are at most two. In rank two the nonzero exterior squares again force the same row and column spaces. In ranks at most one subadditivity suffices. In either case the complex rank of $`PZP`$ is at most two. Adding the uniform row and column gives $`\mathrm{rank}Z\le4`$.
 
-For eigenvalues $x,y$ of $T$, the eigenvalue of $M$ on the corresponding product is $xy+(x+y)/2$. The pair $(p,p)$ gives a positive value. Any two negative eigenvalues are $-a,-b$ with $0\lt a,b\lt 1$, giving $ab-(a+b)/2\lt0$. A mixed pair gives $p(1/2-a)-a/2\le(p-7)/30\lt0$ since $a\ge7/15$. Hence $M$ has one positive and 63 negative eigenvalues with no zero eigenvalue.
+**Completeness restricts the support.** The matrix $`R=ZB_0^T Z^\dagger`$ is positive, has rank at most four, and is orthogonal to $`\mathcal L`$ by the scalar-Gram tests. Its parameter $`r`$ in the preceding formula is nonnegative. Now sum $`R`$ over every ray of the refined POVM. Since $`\sum_z zz^\dagger=I_{64}`$, the sum is $`(\mathrm{tr}B_0)I_8`$. Its off-diagonal real part is zero, so every $`r`$ vanishes. Therefore every $`R`$ is diagonal. Since $`B_0>0`$, a vanishing diagonal of $`R`$ is equivalent to a vanishing row of $`Z`$. Each $`Z`$ has at most four occupied rows. Reversing the two photon factors gives at most four occupied columns.
 
-For a nonsingular Hermitian form with just one positive eigenvalue, projection onto its positive eigenspace is injective on any subspace on which the form vanishes. A nonzero vector in the kernel of that projection would have strictly negative quadratic form. Therefore the vanishing conditions for $Y$ and $X_2$ give $\dim U_m\le1$ for one and two arrays, respectively. The invertible whitening preserves the positive and negative indices. Every nonzero effect has positive probability on the maximally mixed logical input because the photon density there is $(G/7)^{\otimes k}$ and $G$ is positive definite. Completeness requires the effects to sum to $I_8$ or $I_{64}$, so at least eight or 64 effects are needed. This proves the converse directly in the photon space. The isotropic dimension step is also a special case of Li and Sze’s general inertia theorem. [Li and Sze, Theorem 3.1](https://arxiv.org/abs/0706.1536)
+**Only product Householder rays remain.** For every Hermitian $`B\in\mathcal S`$, $`ZB^T Z^\dagger`$ is Hermitian, lies in $`\mathcal L^\perp`$, and has a zero row. Its off-diagonal entries vanish by the structural formula above. This also holds for non-Hermitian $`B\in\mathcal S`$ by linearity. Let $`T`$ be the set of occupied columns of $`Z`$. The restriction of $`\mathcal S`$ to $`T`$ contains all off-diagonal matrix units and a scalar identity. To isolate a symmetric pair in $`T`$, subtract a symmetric pair on two outside labels. To isolate a skew pair in $`T`$, complete it to a skew triangle through one outside label. The scalar identity follows by restricting $`B_0`$ and subtracting the off-diagonal entries. If two distinct rows are occupied, diagonality for the matrix units forces their entry products to vanish across every pair of distinct columns. Both nonzero rows would then be supported in the same single column, where diagonality for the identity forces their product to vanish too. This is impossible. Thus $`Z`$ occupies one row and, by exchanging factors, one column. It is a product Householder ray.
 
-## Matched comparison with the two-hole affine code
+Completeness requires nonzero total weight on all 64 rays. The product cross-Grams prohibit combining two different rays in one classical message. This yields the lower bound even for arbitrary coherent effects with unrestricted joint atomic recovery. Each message has probability at most $`1/64`$, because its effect is supported on a single normalized ray and has weight at most one. Thus six bits are also necessary on average with binary prefix feedback.
 
-The two-hole comparison uses the code with a uniform matching at each nonzero binary displacement $d\in\mathbb F_2^3$. There are seven logical levels per array. Its normalized conditional site jumps $W_i$ have $W_i^\dagger W_i=I$ and $W_i^\dagger W_j=S_{i\oplus j}/3$ for $i\ne j$, where $S_t$ is translation by $t$ compressed to the nonzero labels. The eight $S_t$ have disjoint matrix supports. Their tensor products give independent logical tests, forcing every nontrivial photon translation to compress to zero inside an exactly correctable message support. A rank-one Fourier-character projector consequently compresses to $P_m/64$ on that support, where $P_m$ is its projector. This forces rank at most one. Measuring both emitting sites attains 64. [Two-hole exact recovery theorem](https://github.com/GoGoKo699/Spontaneous-Emission-Record-Cost/blob/fffedff02cd3702bab55490ffec4beafdc6a5295/science/exact-recovery.md)
+For one array the same proof uses $`R=zz^\dagger`$, with rank one. Diagonal rank is at most three and the completeness argument again forces every refined ray onto a Householder basis vector. The one-array cross-Grams then require eight messages. Each has probability at most $`1/8`$.
 
-Both codes recover the whole 49-dimensional register with an optimal fixed-length six-bit record across the two first emissions. The one-hole converse uses the signature of a joint logical test, and the two-hole converse uses the translation algebra.
+## Matched two-hole comparison
 
-## Verification
+The [one-hole construction](exact-codes.md) supplies the uniform hyperplane and coherent Householder measurement. Its exact message converse above uses the real skew sector, positivity and completeness.
 
-The exact verifier checks the eight Householder branches and all 2,016 distinct product cross-Grams against the physical site-jump matrices. It also verifies the local spectral block and the rational sign tests used in the joint converse. [Run the verifier](../verification/README.md#verify-the-exact-feedback-bound)
+The [two-hole exact theorem](https://github.com/GoGoKo699/Spontaneous-Emission-Record-Cost/blob/fffedff02cd3702bab55490ffec4beafdc6a5295/science/exact-recovery.md) supplies the matched comparator. Its branch cross-Grams are compressed binary translations, with coefficient $`q=1/3`$ on nonzero shifts at eight sites. Their tensor products are independent, so every nontrivial translation compresses to zero on an exact message's coefficient support. Each rank-one Fourier character projector then compresses to $`I/64`$ on that support, forcing its dimension at most one. The site-sequence POVM attains 64 messages, and the argument also gives $`8^k`$ messages for $`k`$ two-hole arrays. The one-hole result here addresses one and two arrays.
+
+The shared educational reference is John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge University Press, 2018, §2.2, especially Theorem 2.22 and Corollary 2.27. Both proofs organize the classical messages as completely positive subchannels of a Stinespring dilation and use positive Choi decompositions. The environment-assisted criterion is due to [Gregoratti and Werner](https://arxiv.org/abs/quant-ph/0209025). The [learning bridge](../learning/WATROUS_BRIDGE.md) connects the textbook formalism to the two converses.
+
+## Exact finite checks
+
+From the repository root, run `python3 verification/verify_exact_feedback.py` with NumPy installed. The verifier checks the eight diagonal Grams, all 2,016 distinct product cross-Grams, the photon image formula and all 162 occupied-column restrictions of sizes one through four, and the two-hole affine translation identities. The arbitrary-POVM conclusion follows from the analytic proof above.
