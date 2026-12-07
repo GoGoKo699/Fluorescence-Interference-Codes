@@ -19,7 +19,7 @@ PE_{u_j}P=(1-2b)P+[1-2(a-b)]Pe_je_j^\dagger P
 =\left(1-\frac1N\right)P .
 $$
 
-Thus every one of the $N$ ports has probability $1/N$ conditional on a photon, and every branch admits deterministic reversal on $C$. In particular, the eight-dimensional one-hole space holds a **seven-dimensional** protected code.
+Thus every one of the $N$ ports has probability $1/N$ conditional on a photon, and every branch admits deterministic reversal on $C$. In particular, the eight-dimensional one-hole space holds a **seven-dimensional** protected code. For this eight-emitter construction, eight distinct messages are necessary for one copy, and 64 are necessary for two copies even with a joint photon measurement. [Exact feedback proof](exact-feedback.md)
 
 ## Why the whole input space cannot be recovered
 

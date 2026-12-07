@@ -28,13 +28,18 @@ $$
 
 The scalar fixes how often the port clicks. Its independence of the stored state allows the decoder to undo the jump without learning any logical amplitude. This is the environment-assisted correction criterion applied to the emission channel.
 
+## How much feedback does exact recovery need?
+
+One eight-emitter array needs eight possible messages. Two independent arrays carrying a joint 49-dimensional register need 64, even if the helper measures both photons together and the decoder acts jointly on the surviving atoms. Product Householder detection attains the bound with six fixed-length bits across two first emissions. The two-hole affine matching code has the same exact cost at the same logical dimension. [One-hole proof](science/exact-feedback.md) · [Two-hole theorem](https://github.com/GoGoKo699/Spontaneous-Emission-Record-Cost/blob/main/science/exact-recovery.md)
+
 ## Read the science
 
 1. [Physical model and recovery](science/model.md) specifies the first-click instrument, resource assumptions, and the cost of distinguishable photon modes.
 2. [The exact dimension threshold](science/exact-codes.md) gives the optical network, the sharp converse, and the nine-emitter optimum.
 3. [Larger arrays](science/large-arrays.md) constructs the paired code, the 31-emitter example, and the growing family from equiangular tight frames.
 4. [Approximate recovery](science/accuracy.md) treats the entire one-hole space. A Fourier interferometer and conditional recovery minimize the worst-case error even when the input is entangled with a reference.
-5. [Related work](references/RELATED_WORK.md) identifies the inherited detection model, correction criterion, photon channel, and optical design ingredients.
+5. [Exact feedback](science/exact-feedback.md) gives the photon-space proof and the matched comparison with the two-hole code.
+6. [Related work](references/RELATED_WORK.md) identifies the inherited detection model, correction criterion, photon channel, and optical design ingredients.
 
 The exact results assume equal independent decay rates, coherently collected paths, indistinguishable photons in every other degree of freedom, ideal counting and arbitrary port-dependent atomic recovery. A repeated memory cycle also needs energy to restore the missing excitation and recovery before another decay. For the full one-hole space, direct detection already has optimal half-diamond error $1/N$ per click under that detector constraint. For eight emitters and an input using all eight levels, the optimal error falls from 0.125 with site detection to approximately 0.0261 with Fourier detection.
 
@@ -48,7 +53,7 @@ From the repository root, with Python and NumPy installed, run
 python3 verification/verify.py
 ```
 
-The [verification guide](verification/README.md) describes the finite checks and the scope of their evidence.
+The [verification guide](verification/README.md) also gives the command for the exact feedback verifier and explains what each script checks.
 
 ## Purpose and contact
 
