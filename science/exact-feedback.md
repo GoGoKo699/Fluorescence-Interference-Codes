@@ -7,12 +7,12 @@ For the uniform hyperplane on eight equal-rate emitters, one first emission requ
 Let $e_i$ denote the one-hole state at site $i$, and let $f_{ij}=f_{ji}$ denote the two-hole state on distinct sites $i,j$. The site jump satisfies $J_i e_i=0$ and $J_i e_j=f_{ij}$ for $i\ne j$. Set
 
 ```math
-w=\frac{\mathbf1}{\sqrt8},\qquad Q=ww^\dagger,\qquad P=I_8-Q,\qquad C=\operatorname{ran}P.
+w=\frac{\mathbf1}{\sqrt8},\qquad Q=ww^\dagger,\qquad P=I_8-Q,\qquad C=\mathrm{ran}P.
 ```
 
 The atomic channel conditioned on the first emission has site Kraus operators $J_i|_C/\sqrt7$ with orthogonal photon-path labels. The total rate is $7\gamma$, and the no-jump term is scalar on the initial sector. With the other photon modes identical across the paths, the optical environment can be represented by the eight-dimensional path space. Two arrays have independent paths and stop independently after their first emissions. Each trial uses two emissions, including every outcome. The decoder holds both survivor systems. The helper has a classical output and no entanglement shared with the decoder.
 
-For $k=1,2$, set $A(u)=\sum_{\mathbf i}u_{\mathbf i}\bigotimes_{a=1}^k (J_{i_a}|_C)$ for coefficients $u\in(\mathbb C^8)^{\otimes k}$. This convention suppresses the common jump factor $7^{-k/2}$. A photon effect $E_m$ can be factored into rank-one positive matrices. With photon bras supplying the jump coefficients, the resulting coefficient vectors span $U_m=\operatorname{ran}(\overline{E_m})$. An exact recovery for message $m$ requires
+For $k=1,2$, set $A(u)=\sum_{\mathbf i}u_{\mathbf i}\bigotimes_{a=1}^k (J_{i_a}|_C)$ for coefficients $u\in(\mathbb C^8)^{\otimes k}$. This convention suppresses the common jump factor $7^{-k/2}$. A photon effect $E_m$ can be factored into rank-one positive matrices. With photon bras supplying the jump coefficients, the resulting coefficient vectors span $U_m=\mathrm{ran}(\overline{E_m})$. An exact recovery for message $m$ requires
 
 ```math
 A(u)^\dagger A(v)=c(u,v) I_{C^{\otimes k}}\qquad(u,v\in U_m).
@@ -23,10 +23,10 @@ Indeed the corrected positive Choi operators sum to the rank-one Choi operator o
 For a real symmetric logical matrix $X=PXP$ embedded in the site space, define the photon matrix
 
 ```math
-R(X)=\operatorname{tr}(X)I_8+X-2\operatorname{diag}(X).
+R(X)=\mathrm{tr}(X)I_8+X-2\mathrm{diag}(X).
 ```
 
-The site-jump identities $J_i^\dagger J_i=I_8-e_i e_i^\dagger$ and $J_i^\dagger J_j=e_j e_i^\dagger$ for $i\ne j$ give $\operatorname{tr}(X A(u)^\dagger A(v))=u^\dagger R(X)v$ for one array. Tensoring gives the corresponding relation for products of real symmetric logical tests on two arrays. In particular, a traceless such test gives a photon Hermitian form that vanishes on every pair of vectors in $U_m$.
+The site-jump identities $J_i^\dagger J_i=I_8-e_i e_i^\dagger$ and $J_i^\dagger J_j=e_j e_i^\dagger$ for $i\ne j$ give $\mathrm{tr}(X A(u)^\dagger A(v))=u^\dagger R(X)v$ for one array. Tensoring gives the corresponding relation for products of real symmetric logical tests on two arrays. In particular, a traceless such test gives a photon Hermitian form that vanishes on every pair of vectors in $U_m$.
 
 ## Householder detection and product cross-Grams
 
@@ -50,7 +50,7 @@ Take the orthogonal decomposition of $C$ with unit vectors $q=(e_1-e_2)/\sqrt2$,
 Y=-\frac72 qq^\dagger+rr^\dagger+\frac12 P_Z,\qquad L=\frac{P}{7}.
 ```
 
-Here $\operatorname{tr}Y=0$ and $\operatorname{tr}L=1$. The diagonal of $Y$ is $-11/8$ on sites 1 and 2 and $11/24$ elsewhere. The positive-definite photon matrix $G=R(L)=(25/28)I_8-Q/7$ has eigenvalue $3/4$ on $w$ and $25/28$ on $C$.
+Here $\mathrm{tr}Y=0$ and $\mathrm{tr}L=1$. The diagonal of $Y$ is $-11/8$ on sites 1 and 2 and $11/24$ elsewhere. The positive-definite photon matrix $G=R(L)=(25/28)I_8-Q/7$ has eigenvalue $3/4$ on $w$ and $25/28$ on $C$.
 
 Whiten the photon test by setting $T=G^{-1/2}R(Y)G^{-1/2}$. On $q$, $T$ has eigenvalue $-21/25$, and on $Z$ it has eigenvalue $-7/15$. Its block on $(w,r)$ is
 
