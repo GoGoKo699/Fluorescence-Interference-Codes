@@ -30,13 +30,13 @@ Dividing the diagonal Gram by 7 gives probability $1/8$ for each port. The norma
 Identify an operator on $C$ with $X=PXP$ on the eight hole sites. The unnormalized complementary output in the Householder basis is
 
 $$
-B(X)=H\bigl[(\operatorname{tr}X)I+X^T-2\operatorname{diag}X\bigr]H.
+B(X)=H\bigl[(\mathrm{tr}X)I+X^T-2\mathrm{diag}X\bigr]H.
 $$
 
-Here $\operatorname{diag}X$ is the diagonal matrix with the same diagonal as $X$. The bracket follows by tracing over the two-hole outputs. The normalized photon channel divides it by 7. Let $\mathcal L=B(\{X=PXP:\operatorname{tr}X=0\})$, $\mathcal S=B(\{X=PXP\})$, and $K=\mathbf1\mathbf1^T$. Expansion using $H=I-K/4$ gives
+Here $\mathrm{diag}X$ is the diagonal matrix with the same diagonal as $X$. The bracket follows by tracing over the two-hole outputs. The normalized photon channel divides it by 7. Let $\mathcal L=B(\{X=PXP:\mathrm{tr}X=0\})$, $\mathcal S=B(\{X=PXP\})$, and $K=\mathbf1\mathbf1^T$. Expansion using $H=I-K/4$ gives
 
 $$
-\mathcal L=\{M:\operatorname{diag}M=0,\;M\mathbf1=M^T\mathbf1,\;\mathbf1^T M\mathbf1=0\},
+\mathcal L=\{M:\mathrm{diag}M=0,\;M\mathbf1=M^T\mathbf1,\;\mathbf1^T M\mathbf1=0\},
 \qquad B_0=B(P)=\frac{25}{4}I-\frac18K>0.
 $$
 
@@ -49,7 +49,7 @@ R=D+rK+i(a\mathbf1^T-\mathbf1a^T),
 \qquad D\text{ real diagonal},\quad a\in\mathbb R^8,\quad r\in\mathbb R.
 $$
 
-In particular $PRP=PDP$. If $R\succeq0$ and $\operatorname{rank}R\le4$, the diagonal $D$ has rank at most 6. Restriction and projection by $P$ each lose at most one rank. Thus some $D_{ii}=0$, giving $r=R_{ii}\ge0$. If $r=0$, positivity makes row $i$ vanish. A zero row in this form forces all off-diagonal entries to vanish.
+In particular $PRP=PDP$. If $R\succeq0$ and $\mathrm{rank}R\le4$, the diagonal $D$ has rank at most 6. Restriction and projection by $P$ each lose at most one rank. Thus some $D_{ii}=0$, giving $r=R_{ii}\ge0$. If $r=0$, positivity makes row $i$ vanish. A zero row in this form forces all off-diagonal entries to vanish.
 
 ## Why a coherent two-photon POVM cannot reduce the record
 
@@ -61,9 +61,9 @@ $$
 
 and the counterpart with the roles exchanged. In particular this tests every pair of real skew matrices supported on $C$, because they lie in $\mathcal L$.
 
-**Rank bound.** In a real orthonormal basis of $C$, write the block $PZP=X+iY$ with $X,Y$ real. Testing elementary skew pairs gives $\wedge^2 X=-\wedge^2Y$, since their expectation values are twice the corresponding sums of real $2\times2$ minors. If either real rank is at least three, the equality gives equal ranks and common row and column spaces. Indeed $\operatorname{rank}\wedge^2 X=\binom{\operatorname{rank}X}{2}$, and a subspace of dimension at least two is recovered from its exterior square by spanning all contractions of its bivectors. On the common row and column spaces, $T=YX^{-1}$ is then a real invertible map with $\wedge^2T=-I$. It preserves every two-plane and, by intersecting two-planes, every line. A linear map preserving every real line is scalar. Its square cannot be $-1$. Thus real ranks are at most two. In rank two the nonzero exterior squares again force the same row and column spaces. In ranks at most one subadditivity suffices. In either case the complex rank of $PZP$ is at most two. Adding the uniform row and column gives $\operatorname{rank}Z\le4$.
+**Rank bound.** In a real orthonormal basis of $C$, write the block $PZP=X+iY$ with $X,Y$ real. Testing elementary skew pairs gives $\wedge^2 X=-\wedge^2Y$, since their expectation values are twice the corresponding sums of real $2\times2$ minors. If either real rank is at least three, the equality gives equal ranks and common row and column spaces. Indeed $\mathrm{rank}\wedge^2 X=\binom{\mathrm{rank}X}{2}$, and a subspace of dimension at least two is recovered from its exterior square by spanning all contractions of its bivectors. On the common row and column spaces, $T=YX^{-1}$ is then a real invertible map with $\wedge^2T=-I$. It preserves every two-plane and, by intersecting two-planes, every line. A linear map preserving every real line is scalar. Its square cannot be $-1$. Thus real ranks are at most two. In rank two the nonzero exterior squares again force the same row and column spaces. In ranks at most one subadditivity suffices. In either case the complex rank of $PZP$ is at most two. Adding the uniform row and column gives $\mathrm{rank}Z\le4$.
 
-**Completeness restricts the support.** The matrix $R=ZB_0^T Z^\dagger$ is positive, has rank at most four, and is orthogonal to $\mathcal L$ by the scalar-Gram tests. Its parameter $r$ in the preceding formula is nonnegative. Now sum $R$ over every ray of the refined POVM. Since $\sum_z zz^\dagger=I_{64}$, the sum is $(\operatorname{tr}B_0)I_8$. Its off-diagonal real part is zero, so every $r$ vanishes. Therefore every $R$ is diagonal. Since $B_0>0$, a vanishing diagonal of $R$ is equivalent to a vanishing row of $Z$. Each $Z$ has at most four occupied rows. Reversing the two photon factors gives at most four occupied columns.
+**Completeness restricts the support.** The matrix $R=ZB_0^T Z^\dagger$ is positive, has rank at most four, and is orthogonal to $\mathcal L$ by the scalar-Gram tests. Its parameter $r$ in the preceding formula is nonnegative. Now sum $R$ over every ray of the refined POVM. Since $\sum_z zz^\dagger=I_{64}$, the sum is $(\mathrm{tr}B_0)I_8$. Its off-diagonal real part is zero, so every $r$ vanishes. Therefore every $R$ is diagonal. Since $B_0>0$, a vanishing diagonal of $R$ is equivalent to a vanishing row of $Z$. Each $Z$ has at most four occupied rows. Reversing the two photon factors gives at most four occupied columns.
 
 **Only product Householder rays remain.** For every Hermitian $B\in\mathcal S$, $ZB^T Z^\dagger$ is Hermitian, lies in $\mathcal L^\perp$, and has a zero row. Its off-diagonal entries vanish by the structural formula above. This also holds for non-Hermitian $B\in\mathcal S$ by linearity. Let $T$ be the set of occupied columns of $Z$. The restriction of $\mathcal S$ to $T$ contains all off-diagonal matrix units and a scalar identity. To isolate a symmetric pair in $T$, subtract a symmetric pair on two outside labels. To isolate a skew pair in $T$, complete it to a skew triangle through one outside label. The scalar identity follows by restricting $B_0$ and subtracting the off-diagonal entries. If two distinct rows are occupied, diagonality for the matrix units forces their entry products to vanish across every pair of distinct columns. Both nonzero rows would then be supported in the same single column, where diagonality for the identity forces their product to vanish too. This is impossible. Thus $Z$ occupies one row and, by exchanging factors, one column. It is a product Householder ray.
 
