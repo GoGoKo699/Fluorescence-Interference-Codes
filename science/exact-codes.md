@@ -21,6 +21,8 @@ $$
 
 Thus every one of the $N$ ports has probability $1/N$ conditional on a photon, and every branch admits deterministic reversal on $C$. In particular, the eight-dimensional one-hole space holds a **seven-dimensional** protected code.
 
+For this eight-emitter code, the [exact feedback theorem](exact-feedback.md) proves that eight messages are necessary for one array and 64 for two, even for arbitrary photon measurements and joint atomic recovery.
+
 ## Why the whole input space cannot be recovered
 
 A single exact code cannot contain two different site kets $e_i,e_j$. For any detector vector $u$, equality of their diagonal entries of $E_u$ forces $|u_i|=|u_j|$. The off-diagonal entry $u_i\overline{u_j}$ must vanish because the compression is scalar. Both entries would therefore vanish for every detector vector, contradicting $\sum_u uu^\dagger=I$. This already proves optimality of the construction through $N=8$.
