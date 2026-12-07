@@ -16,3 +16,5 @@ For the accuracy comparison the verifier obtains the singular values of the phys
 A successful run prints three summaries and exits with status zero. The finite checks illustrate the constructions. The optimality statements for arbitrary encoders and measurements follow from the proofs in the [scientific account](../science/accuracy.md).
 
 The exact-feedback verifier uses integer arithmetic for the eight Householder diagonal Grams, all 2,016 distinct product cross-Grams, the complementary-channel image identities, and all 162 nonempty restrictions to at most four occupied path labels. It also reconstructs the two-hole affine branches and checks the compressed translation overlaps used in the [matched comparison](../science/exact-feedback.md).
+
+The same verifier checks the integer photon matrices and rational spectral bounds in the [independent message-rank proof](../science/feedback-witness.md).

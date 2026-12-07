@@ -1,5 +1,6 @@
 """Exact finite checks for the one-hole/two-hole feedback comparison."""
 
+from fractions import Fraction
 from itertools import combinations, permutations, product
 
 import numpy as np
@@ -124,7 +125,53 @@ def verify_affine_matching_grams():
     print('Affine matching cross-Grams and the disjoint translation supports checked exactly.')
 
 
+def verify_photon_witness():
+    """Verify the one- and two-photon signature certificate."""
+    uniform = np.ones(N, dtype=np.int64)
+    q = IDENTITY[0] - IDENTITY[1]
+    r = 4 * (IDENTITY[0] + IDENTITY[1]) - uniform
+    tail = uniform - IDENTITY[0] - IDENTITY[1]
+    tail_basis = [IDENTITY[i] - IDENTITY[-1] for i in range(2, N - 1)]
+    logical_test = (-42 * np.outer(q, q) + np.outer(r, r)
+                    + 12 * np.diag(tail) - 2 * np.outer(tail, tail))
+    assert np.trace(logical_test) == 0
+    np.testing.assert_array_equal(logical_test @ uniform, np.zeros(N, dtype=np.int64))
+    # Numerators for the photon pullbacks R(Y) and R(P/7).
+    photon_test = logical_test - 2 * np.diag(np.diag(logical_test))
+    average = 50 * IDENTITY - ONES
+    np.testing.assert_array_equal(photon_test @ q, -18 * q)
+    for vector in tail_basis:
+        np.testing.assert_array_equal(photon_test @ vector, -10 * vector)
+    for vector in [q, r, *tail_basis]:
+        np.testing.assert_array_equal(average @ vector, 50 * vector)
+    np.testing.assert_array_equal(average @ uniform, 42 * uniform)
+
+    assert uniform @ photon_test @ uniform == 0
+    diagonal = Fraction(int(r @ photon_test @ r), 24 * int(r @ r)) / Fraction(50, 56)
+    coupling_squared = Fraction(
+        int(uniform @ photon_test @ r)**2, 24**2 * int(uniform @ uniform) * int(r @ r)
+    ) / (Fraction(42, 56) * Fraction(50, 56))
+    assert diagonal == Fraction(238, 75)
+    assert coupling_squared == Fraction(847, 225)
+    negative_magnitudes = [Fraction(18, 24) / Fraction(50, 56),
+                           Fraction(10, 24) / Fraction(50, 56)]
+    lower_magnitude = Fraction(7, 15)
+    assert all(lower_magnitude <= a < 1 for a in negative_magnitudes)
+
+    def characteristic(value):
+        return value**2 - diagonal * value - coupling_squared
+
+    assert characteristic(-1) > 0 > characteristic(-lower_magnitude)
+    assert characteristic(0) < 0 < characteristic(7)
+    # The mixed-pair eigenvalue is bounded by
+    # p * (1/2 - lower_magnitude) - lower_magnitude/2 = (p - 7)/30.
+    assert Fraction(1, 2) - lower_magnitude == Fraction(1, 30)
+    assert lower_magnitude / 2 == Fraction(7, 30)
+    print('Single-positive-eigenvalue photon witness checked exactly.')
+
+
 if __name__ == '__main__':
     verify_cross_grams()
     verify_image_and_restrictions()
     verify_affine_matching_grams()
+    verify_photon_witness()
