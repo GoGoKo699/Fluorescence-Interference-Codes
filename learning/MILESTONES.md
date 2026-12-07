@@ -1,6 +1,6 @@
 # Thirty milestones in fluorescence-assisted quantum recovery
 
-The first ten milestones follow one excitation from an atom to a photon counter and assemble the test for recovering a quantum state. The next twenty explain how to design the optical measurement, prove the eight-emitter boundary, construct larger codes, and assess the information that survives imperfect recovery. The [Nielsen–Chuang bridge](NIELSEN_CHUANG_BRIDGE.md) works through a three-atom example and maps the textbook notation to the experiment.
+The first ten milestones follow one excitation from an atom to a photon counter and assemble the test for recovering a quantum state. The next twenty explain how to design the optical measurement, prove the eight-emitter boundary, construct larger codes, and assess the information that survives imperfect recovery. The [Nielsen–Chuang bridge](NIELSEN_CHUANG_BRIDGE.md) works through a three-atom example and maps the textbook notation to the experiment. The [Watrous channel bridge](WATROUS_BRIDGE.md) develops the one- and two-photon message-count comparison using Choi, Kraus, and Stinespring representations.
 
 ## Background and preliminaries
 
@@ -68,7 +68,7 @@ The first ten milestones follow one excitation from an atom to a photon counter 
 
 ### M16 Eight emitters at the endpoint
 
-**Question.** How many atoms can the single uniform phase protect up to codimension one? **Target.** Use the phase condition $\cos\phi=1-N/4$. At eight atoms a phase flip suffices, and the forbidden cosine for nine rules out this construction. **Connection.** Combining the achieved dimension with M13 proves optimality through eight and exposes the need for a converse over other measurements. **Depends on** M13–M15. [Achievability](../science/exact-codes.md)
+**Question.** How many atoms can the single uniform phase protect up to codimension one? **Target.** Use the phase condition $\cos\phi=1-N/4$. At eight atoms a phase flip suffices, and the forbidden cosine for nine rules out this construction. **Connection.** Combining the achieved dimension with M13 proves optimality through eight and exposes the need for a converse over other measurements. **Depends on** M13–M15. [Achievability](../science/exact-codes.md) · [One- and two-array message counts](../science/exact-feedback.md)
 
 ### M17 Restricting the exceptional sites
 
@@ -80,7 +80,7 @@ The first ten milestones follow one excitation from an atom to a photon counter 
 
 ### M19 Spending the available optical norm
 
-**Question.** Why do additional output ports fail to move the boundary? **Target.** For each active port, bound the uniform-mode amplitude required to cancel the distinguished-site contribution. Sum this cost using the photon measurement's completeness relation. **Connection.** The resulting inequality forces $N\le 8$ for every exactly correctable hyperplane, even with refined outcomes. **Depends on** M05, M17–M18. [Norm-budget converse](../science/exact-codes.md)
+**Question.** Why do additional output ports fail to move the boundary? **Target.** For each active port, bound the uniform-mode amplitude required to cancel the distinguished-site contribution. Sum this cost using the photon measurement's completeness relation. **Connection.** The resulting inequality forces $N\le 8$ for every exactly correctable hyperplane, even with refined outcomes. **Depends on** M05, M17–M18. [Norm-budget converse](../science/exact-codes.md) · [POVM completeness in the two-array proof](../science/exact-feedback.md#why-a-coherent-two-photon-povm-cannot-reduce-the-record)
 
 ### M20 Padding a smaller array
 

@@ -4,6 +4,8 @@ Can a detector help restore a quantum memory by erasing information about which 
 
 The eight-port device changes the sign of the uniform optical mode. In the site basis its diagonal entries are $3/4$ and its off-diagonal entries are $-1/4$. Encode in the zero-sum subspace of the hole amplitudes. Each port clicks with probability $1/8$ on every encoded state. The jump in each branch is a scaled isometry, so the port label specifies which map the atomic recovery must invert.
 
+The [exact feedback bound](science/exact-feedback.md) gives eight messages for one such array and **64 messages for two arrays**, even with a joint measurement on the photons and joint recovery on the atoms. The [two-hole affine matching code](https://github.com/GoGoKo699/Spontaneous-Emission-Record-Cost) reaches the same six-bit cost for two seven-level memories. Both protocols count one first emission per array and preserve the full register with its reference.
+
 ## How much information survives one emission?
 
 Here $N$ is the number of emitters and $K$ is the dimension of the logical state. All rows refer to the same one-hole encoding sector and include every detector outcome.
@@ -35,17 +37,19 @@ The scalar fixes how often the port clicks. Its independence of the stored state
 3. [Larger arrays](science/large-arrays.md) constructs the paired code, the 31-emitter example, and the growing family from equiangular tight frames.
 4. [Approximate recovery](science/accuracy.md) treats the entire one-hole space. A Fourier interferometer and conditional recovery minimize the worst-case error even when the input is entangled with a reference.
 5. [Related work](references/RELATED_WORK.md) identifies the inherited detection model, correction criterion, photon channel, and optical design ingredients.
+6. [Exact feedback for two arrays](science/exact-feedback.md) derives the 64-message lower bound and the comparison to two-hole site detection.
 
 The exact results assume equal independent decay rates, coherently collected paths, indistinguishable photons in every other degree of freedom, ideal counting and arbitrary port-dependent atomic recovery. A repeated memory cycle also needs energy to restore the missing excitation and recovery before another decay. For the full one-hole space, direct detection already has optimal half-diamond error $1/N$ per click under that detector constraint. For eight emitters and an input using all eight levels, the optimal error falls from 0.125 with site detection to approximately 0.0261 with Fourier detection.
 
 ## Study and reproduce
 
-[Nielsen and Chuang bridge](learning/NIELSEN_CHUANG_BRIDGE.md) · [30 milestones](learning/MILESTONES.md) · [Reader's guide](llms.txt)
+[Watrous bridge for exact feedback](learning/WATROUS_BRIDGE.md) · [Nielsen and Chuang worked example](learning/NIELSEN_CHUANG_BRIDGE.md) · [30 milestones](learning/MILESTONES.md) · [Reader's guide](llms.txt)
 
 From the repository root, with Python and NumPy installed, run
 
 ```bash
 python3 verification/verify.py
+python3 verification/verify_exact_feedback.py
 ```
 
 The [verification guide](verification/README.md) describes the finite checks and the scope of their evidence.
