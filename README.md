@@ -36,7 +36,7 @@ The scalar fixes how often the port clicks. Its independence of the stored state
 4. [Approximate recovery](science/accuracy.md) treats the entire one-hole space. A Fourier interferometer and conditional recovery minimize the worst-case error even when the input is entangled with a reference.
 5. [Related work](references/RELATED_WORK.md) identifies the inherited detection model, correction criterion, photon channel, and optical design ingredients.
 
-The exact results assume equal independent decay rates, coherently collected paths, indistinguishable photons in every other degree of freedom, ideal counting and arbitrary port-dependent atomic recovery. A repeated memory cycle also needs energy to restore the missing excitation and recovery before another decay. For the full one-hole space, direct detection already has optimal half-diamond error $1/N$ per click under that detector constraint. The finite-error comparison explains the size of the optical improvement.
+The exact results assume equal independent decay rates, coherently collected paths, indistinguishable photons in every other degree of freedom, ideal counting and arbitrary port-dependent atomic recovery. A repeated memory cycle also needs energy to restore the missing excitation and recovery before another decay. For the full one-hole space, direct detection already has optimal half-diamond error $1/N$ per click under that detector constraint. For eight emitters and an input using all eight levels, the optimal error falls from 0.125 with site detection to approximately 0.0261 with Fourier detection.
 
 ## Study and reproduce
 
