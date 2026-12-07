@@ -16,17 +16,17 @@ Write $L_u$ for the physical jump, and let $A=L_uV$. On the one-hole sector its 
 
 $$
 E_u=L_u^\dagger L_u=I+uu^\dagger-2D_u,\qquad
-D_u=\operatorname{diag}(|u_1|^2,\ldots,|u_N|^2).
+D_u=\mathrm{diag}(|u_1|^2,\ldots,|u_N|^2).
 $$
 
 The normalization of the single-emission instrument is $1/(N-1)$ in probability. The input may be entangled with an inaccessible reference. Denote by $F_e$ the overlap of the recovered joint state with the original maximally entangled logical-reference state. Optimizing the conditional atomic operation separately for each reported port gives
 
 $$
 F_e(V)=\frac{1}{K^2(N-1)}
-\sum_u w_u\left(\operatorname{Tr}\sqrt{V^\dagger E_u V}\right)^2 .
+\sum_u w_u\left(\mathrm{Tr}\sqrt{V^\dagger E_u V}\right)^2 .
 $$
 
-For a proof, take the polar decomposition $A=W|A|$, with nonzero singular values $s_i$ and corresponding right singular vectors $|i\rangle$. Let $R_l$ be the Kraus operators of any trace-preserving conditional recovery. The vector whose $l$th component is $\langle i|R_lW|i\rangle$ has Euclidean norm at most one, by trace preservation. The triangle inequality bounds $\sum_l |\operatorname{Tr}(R_l A)|^2$ by $(\sum_i s_i)^2$. Applying $W^\dagger$ on the image of $A$ and completing this operation to a channel attains the bound. This is the fixed-measurement polar recovery of Gregoratti and Werner, applied to each encoded jump. [Gregoratti and Werner, *Quantum Lost and Found*](https://arxiv.org/abs/quant-ph/0209025)
+For a proof, take the polar decomposition $A=W|A|$, with nonzero singular values $s_i$ and corresponding right singular vectors $|i\rangle$. Let $R_l$ be the Kraus operators of any trace-preserving conditional recovery. The vector whose component with index $l$ is $\langle i|R_lW|i\rangle$ has Euclidean norm at most one, by trace preservation. The triangle inequality bounds $\sum_l |\mathrm{Tr}(R_l A)|^2$ by $(\sum_i s_i)^2$. Applying $W^\dagger$ on the image of $A$ and completing this operation to a channel attains the bound. This is the fixed-measurement polar recovery of Gregoratti and Werner, applied to each encoded jump. [Gregoratti and Werner, *Quantum Lost and Found*](https://arxiv.org/abs/quant-ph/0209025)
 
 ## Site detection on a code of any dimension
 
@@ -46,8 +46,8 @@ This expression vanishes at $K=1$. At $K=N$ it equals $1/N$, which is also the o
 For $K=N$, the two spectral moments
 
 $$
-\operatorname{Tr} E_u=N-1,\qquad
-\operatorname{Tr}(E_u-I)^2=1
+\mathrm{Tr} E_u=N-1,\qquad
+\mathrm{Tr}(E_u-I)^2=1
 $$
 
 are independent of the detector mode. For the second identity, the cross term in $(uu^\dagger-2D_u)^2$ cancels the trace of $4D_u^2$. Put
@@ -61,7 +61,7 @@ Every eigenvalue of $E_u$ lies in $[0,a]$. Indeed, its eigenvalues have mean $(N
 For $N>2$, let $q$ be the quadratic which agrees with $\sqrt{x}$ in value and derivative at $b$ and in value at $a$. The interpolation remainder has the sign of $(x-b)^2(x-a)$ on $(0,a]$, since the third derivative of $\sqrt{x}$ is positive. Thus $q(x)\ge\sqrt{x}$ on $[0,a]$, including zero by continuity. The trace of $q(E_u)$ is fixed by the two moments. Evaluate it on the spectrum $(a,b,\ldots,b)$ to obtain
 
 $$
-\operatorname{Tr}\sqrt{E_u}\ \le\ \sqrt a+(N-1)\sqrt b .
+\mathrm{Tr}\sqrt{E_u}\ \le\ \sqrt a+(N-1)\sqrt b .
 $$
 
 If $u$ has equal site intensities, $E_u=bI+uu^\dagger$ has precisely this spectrum. The Fourier interferometer supplies an orthonormal basis of such modes. Since $\sum_u w_u=N$, no general photon POVM improves on the Fourier value
@@ -78,12 +78,12 @@ For $N=2$ the physical output has only one two-hole state. Every normalized jump
 Use half the diamond norm of the difference between the corrected channel and the identity as the reference-assisted worst-case error. For flat orthonormal detector modes let $P_u=uu^\dagger$. The polar recovery leaves the logical Kraus operator $(\sqrt b I+(\sqrt a-\sqrt b)P_u)/\sqrt{N-1}$ at port $u$. The resulting channel is
 
 $$
-(1-c)\,\mathrm{id}+c\,\mathcal D,\qquad
+(1-c) \mathrm{id}+c \mathcal D,\qquad
 c=\frac{(\sqrt a-\sqrt b)^2}{N-1},\qquad
 \mathcal D(\rho)=\sum_u P_u\rho P_u .
 $$
 
-The pinching $\mathcal D$ is the uniform mixture of the $N$ powers of a diagonal phase operator whose eigenvalues are the $N$th roots of unity. The identity contributes weight $1/N$, giving half-diamond error at most $1-1/N$ for pinching. Applied to one half of a maximally entangled state, these phase operators give mutually orthogonal outputs. The same input achieves the upper bound.
+The pinching $\mathcal D$ is the uniform mixture of the $N$ powers of a diagonal phase operator whose eigenvalues are the roots of unity of order $N$. The identity contributes weight $1/N$, giving half-diamond error at most $1-1/N$ for pinching. Applied to one half of a maximally entangled state, these phase operators give mutually orthogonal outputs. The same input achieves the upper bound.
 
 For any recovery, testing its output on that input against the original entangled state gives half-diamond error at least $1-F_e$. The Fourier protocol attains equality, so its optimal error is
 

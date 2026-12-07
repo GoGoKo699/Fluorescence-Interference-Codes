@@ -29,7 +29,7 @@ A single exact code cannot contain two different site kets $e_i,e_j$. For any de
 
 Suppose $N\ge9$ and a general photon measurement perfectly protects a hyperplane $C=w^\perp$. Here the normal $w$ is initially arbitrary and normalized. The preceding observation permits at most one zero entry in $w$, since each zero would put the corresponding site ket in $C$. Thus $w$ has at least $N-1$ nonzero coordinates. Write $P=I-ww^\dagger$.
 
-**1. Each detected mode can have at most one exceptional intensity.** Refine the measurement to rank-one outcomes, writing $\sum_u uu^\dagger=I$ with the weights included in the vectors. For each nonzero outcome, exact correction gives a scalar $\lambda_u$ such that $PE_uP=\lambda_uP$. Put $b=(\|u\|^2-\lambda_u)/2$. Rearranging gives
+**1. Each detected mode can have at most one exceptional intensity.** Refine the measurement to rank-one outcomes, writing $\sum_u uu^\dagger=I$ with the weights included in the vectors. For each nonzero outcome, exact correction gives a scalar $\lambda_u$ such that $PE_uP=\lambda_uP$. Put $b=(\lVert u\rVert^2-\lambda_u)/2$. Rearranging gives
 
 $$
 2P(D_u-bI)P=(Pu)(Pu)^\dagger .
@@ -49,12 +49,12 @@ Here $b$ is positive. Otherwise $u$ would be a nonzero multiple of $e_i$, incons
 **3. A norm budget gives $N\le8$.** Rephase the site basis to make $w$ uniform. Expanding the equation at the exceptional index now gives the following identities and bound.
 
 $$
-\operatorname{Re}(\overline\alpha\beta)=-\frac{\sqrt N}{4}|\alpha|^2,\qquad
-\|u\|^2=\frac{|\alpha|^2}{2}+|\beta|^2,\qquad
+\mathrm{Re}(\overline\alpha\beta)=-\frac{\sqrt N}{4}|\alpha|^2,\qquad
+\lVert u\rVert^2=\frac{|\alpha|^2}{2}+|\beta|^2,\qquad
 |\beta|^2\ge\frac{N}{16}|\alpha|^2 .
 $$
 
-The norm identity and inequality also hold for $Pu=0$ on taking $\alpha=0$. Each exceptional row has $\|Pu\|^2=|\alpha|^2(1-1/N)$. Taking traces of the frame identity on $C$ gives $\sum_u|\alpha|^2=N$. Its full trace gives $\sum_u\|u\|^2=N$, so $\sum_u|\beta|^2=N/2$. The last inequality requires this sum to be at least $N^2/16$. It follows that $N\le8$, a contradiction. For a continuous measurement the same argument uses integrals against its outcome measure.
+The norm identity and inequality also hold for $Pu=0$ on taking $\alpha=0$. Each exceptional row has $\lVert Pu\rVert^2=|\alpha|^2(1-1/N)$. Taking traces of the frame identity on $C$ gives $\sum_u|\alpha|^2=N$. Its full trace gives $\sum_u\lVert u\rVert^2=N$, so $\sum_u|\beta|^2=N/2$. The last inequality requires this sum to be at least $N^2/16$. It follows that $N\le8$, a contradiction. For a continuous measurement the same argument uses integrals against its outcome measure.
 
 **The ninth emitter.** Use the eight-emitter code and keep a ninth emitter always excited, with its own detector. An emission from site nine leaves the original code intact and requires re-exciting only that site. The original eight-port receiver handles every other emission. This attains $K=7$ at $N=9$. A code of dimension eight is excluded by the hyperplane theorem, and dimension nine by the two-site-ket argument. Padding by separately monitored excited emitters also shows $K(N+1)\ge K(N)$.
 

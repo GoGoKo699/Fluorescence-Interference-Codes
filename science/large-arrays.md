@@ -27,7 +27,7 @@ $$
 
 Such a $Q$ is the normalized Gram matrix of an equiangular tight frame. The atomic code uses $P=I-Q$. In the optical basis apply a common phase $z$ on the range of $Q$ and the identity on its orthogonal complement. Use the detector vectors $u_j=[I+(z-1)Q]e_j$, with $|z|=1$. As $PQ=0$, $Pu_j=Pe_j$.
 
-In column $j$ of this basis, write $a$ for the intensity at site $j$ and $b$ for the common intensity elsewhere. Using $2\operatorname{Re}(z-1)=-|z-1|^2$ gives
+In column $j$ of this basis, write $a$ for the intensity at site $j$ and $b$ for the common intensity elsewhere. Using $2\mathrm{Re}(z-1)=-|z-1|^2$ gives
 
 $$
 b=|z-1|^2\frac{r(N-r)}{N^2(N-1)},\qquad
@@ -44,7 +44,7 @@ This phase is feasible exactly when $8r(N-r)\ge N(N-1)$ for the specified constr
 
 ### A 31-emitter calculation
 
-Index the sites by integers modulo 31 and use the six frequencies $S=\{0,1,3,8,12,18\}$. Let $Q=FF^\dagger$, where the six columns of $F$ are the normalized length-31 Fourier vectors with those frequencies. They are orthonormal, so $Q$ has rank six and diagonal $6/31$.
+Index the sites by integers modulo 31 and use the six frequencies $S=\lbrace 0,1,3,8,12,18\rbrace$. Let $Q=FF^\dagger$, where the six columns of $F$ are the normalized length-31 Fourier vectors with those frequencies. They are orthonormal, so $Q$ has rank six and diagonal $6/31$.
 
 The 30 ordered differences $s-t$ for distinct $s,t\in S$ give every nonzero residue modulo 31 exactly once. One can check this with the 15 ordinary pairwise distances, which are $1,2,\ldots,12,15,17,18$. Taking both signs gives all 30 residues. For $\omega=\exp(2\pi i/31)$ and $k\ne0$ modulo 31, the Fourier sum therefore satisfies
 
@@ -61,7 +61,7 @@ Use the points and lines of the finite projective space $\mathrm{PG}(d,5)$ for $
 
 Form a matrix $A$ with one row for each line. For each point, take the unnormalized $(R+1)$-point Fourier matrix, remove its constant row, divide by $\sqrt R$, and embed the remaining $R$ rows at the lines through that point. All other rows of this block are zero. Concatenating the point blocks gives $N=v(R+1)$ unit-norm columns.
 
-Distinct columns in the same block have inner product $-1/R$ because the constant row was removed. Columns of different blocks overlap on precisely one line, so their inner product has modulus $1/R$. Orthogonality of the embedded Fourier rows and the six points per line give $AA^\dagger=[6(R+1)/R]I=(N/r)I$. Hence $Q=(r/N)A^\dagger A$ is the required rank-$r$ projection.
+Distinct columns in the same block have inner product $-1/R$ because the constant row was removed. Columns of different blocks overlap on precisely one line, so their inner product has modulus $1/R$. Orthogonality of the embedded Fourier rows and the six points per line give $AA^\dagger=[6(R+1)/R]I=(N/r)I$. Hence $Q=(r/N)A^\dagger A$ is the required projection of rank $r$.
 
 At $d=3$, the parameters are $v=156$, $R=31$, $r=806$, $N=4992$, and $K=4186$. For all $d\ge3$, $31/192\le r/N<1/6$ and $8(r/N)(1-r/N)>1$, which ensures that the optical phase exists. The exact code dimension along the sequence satisfies
 

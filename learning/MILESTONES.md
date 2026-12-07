@@ -96,7 +96,7 @@ The first ten milestones follow one excitation from an atom to a photon counter 
 
 ### M23 Choosing a phase for the frame
 
-**Question.** Which frame ranks allow the required intensity contrast? **Target.** Apply a common phase to the rank-$r$ excluded subspace. Use $8r(N-r)\ge N(N-1)$ to decide whether a physical phase achieves the one-half intensity excess. **Connection.** This sufficient condition constructs a code of dimension $N-r$. Its failure limits this phase construction alone. **Depends on** M15–M16, M22. [Phase feasibility](../science/large-arrays.md)
+**Question.** Which frame ranks allow the required intensity contrast? **Target.** Apply a common phase to the excluded subspace of rank $r$. Use $8r(N-r)\ge N(N-1)$ to decide whether a physical phase achieves the one-half intensity excess. **Connection.** This sufficient condition constructs a code of dimension $N-r$. Its failure limits this phase construction alone. **Depends on** M15–M16, M22. [Phase feasibility](../science/large-arrays.md)
 
 ### M24 From points and lines to optical modes
 

@@ -12,15 +12,15 @@ The optical receiver can delay and mix the paths coherently. Photon wave packets
 
 $$
 L_ue_k=\sum_{i\ne k}u_i f_{ik},
-\qquad E_u=L_u^\dagger L_u=\|u\|^2I-2D_u+uu^\dagger,
-\qquad D_u=\operatorname{diag}(|u_1|^2,\ldots,|u_N|^2).
+\qquad E_u=L_u^\dagger L_u=\lVert u\rVert^2I-2D_u+uu^\dagger,
+\qquad D_u=\mathrm{diag}(|u_1|^2,\ldots,|u_N|^2).
 $$
 
 For a fixed input hole $k$, the sum contains all emission sites except $k$. Two different inputs $e_k,e_l$ share exactly one two-hole output, $f_{kl}$. Their jump overlap is $u_k\overline{u_l}$. This interference term is where the choice of photon basis enters.
 
 A lossless $N$-port interferometer yields an orthonormal family of detector vectors. We also allow any rank-one measurement on the photon path. Its weights are absorbed into the vectors, so $\sum_u uu^\dagger=I$. This includes passive interferometers with additional vacuum inputs and extra output ports. The entries of a detector vector are defined as the coefficients multiplying $J_i$. Listing these vectors as columns gives the transpose of the physical mixing matrix.
 
-The sum of the effects is $(N-1)I$. Thus the emission rate is $(N-1)\gamma$, and for an initial density operator $\rho$ the probability of port $u$, conditional on an emission, is $\operatorname{tr}(\rho E_u)/(N-1)$. Waiting without a click multiplies every amplitude in this sector by the same factor $\exp[-(N-1)\gamma t/2]$. Recording the waiting time therefore reveals no logical information.
+The sum of the effects is $(N-1)I$. Thus the emission rate is $(N-1)\gamma$, and for an initial density operator $\rho$ the probability of port $u$, conditional on an emission, is $\mathrm{tr}(\rho E_u)/(N-1)$. Waiting without a click multiplies every amplitude in this sector by the same factor $\exp[-(N-1)\gamma t/2]$. Recording the waiting time therefore reveals no logical information.
 
 ## What counts as recovery
 
@@ -42,4 +42,4 @@ A detector imaging site $i$ produces $E_i=I-e_ie_i^\dagger$. For $K>1$ the posit
 
 An optical Fourier basis erases the source equally at every port, but every flat unit vector has $E_u=(1-2/N)I+uu^\dagger$. The same rank-one argument rules out exact $K>1$ for a complete flat basis. The exact codes choose unequal intensities within each output mode and use interference to cancel the resulting dependence on the input. Single-photon interference as a means of erasing source information has a long history in atomic-state preparation. [Cabrillo et al., *Creation of Entangled States of Distant Atoms by Interference*](https://doi.org/10.1103/PhysRevA.59.1025)
 
-There is a related description in which the photon itself is the output. Tracing out the emitters after the jump gives $[\operatorname{tr}(\rho)I+\rho^T-2\operatorname{diag}(\rho)]/(N-1)$. Its Kraus matrices are $(e_ie_j^\dagger+e_je_i^\dagger)/\sqrt{N-1}$ for $i\lt j$. This is the uniform member of the optimal phase-covariant transposition family of Buscemi, D’Ariano and Macchiavello, Eq. (24). Here the receiver measures that photon and recovers the quantum state on the atoms. [*Optimal Time-Reversal of Multi-phase Equatorial States*](https://doi.org/10.1103/PhysRevA.72.062311)
+There is a related description in which the photon itself is the output. Tracing out the emitters after the jump gives $[\mathrm{tr}(\rho)I+\rho^T-2\mathrm{diag}(\rho)]/(N-1)$. Its Kraus matrices are $(e_ie_j^\dagger+e_je_i^\dagger)/\sqrt{N-1}$ for $i\lt j$. This is the uniform member of the optimal phase-covariant transposition family of Buscemi, D’Ariano and Macchiavello, Eq. (24). Here the receiver measures that photon and recovers the quantum state on the atoms. [*Optimal Time-Reversal of Multi-phase Equatorial States*](https://doi.org/10.1103/PhysRevA.72.062311)
